@@ -1,15 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { getServiceBySlug, YACO_SERVICES } from '../data/services';
-import { SITE } from '../config/site';
+import { serviceMedia } from '../content/media';
 
 function ServiceDetailContent({ service }) {
-  const { t, tDetail } = useApp();
-  const [activeImg, setActiveImg] = useState(service.featured);
+  const { t, tDetail, site, content } = useApp();
+  const media = serviceMedia(content, service);
+  const [activeImg, setActiveImg] = useState(media.featured);
   const title = t(`serviceItems.${service.id}.title`);
   const summary = t(`serviceItems.${service.id}.desc`);
-  const allImages = [service.featured, ...service.gallery.filter((g) => g !== service.featured)];
+  const allImages = [media.featured, ...media.gallery.filter((g) => g !== media.featured)];
+
+  useEffect(() => {
+    setActiveImg(media.featured);
+  }, [media.featured]);
   const highlights = ['h1', 'h2', 'h3', 'h4'].map((k) => tDetail(service.id, k)).filter(Boolean);
   const others = YACO_SERVICES.filter((s) => s.id !== service.id).slice(0, 3);
   const whatsappMsg = encodeURIComponent(`Hola Yaco, me interesa: ${title}`);
@@ -18,7 +23,7 @@ function ServiceDetailContent({ service }) {
     <article className="service-detail-page" style={{ '--service-accent': service.accent }}>
       <header
         className="service-detail-hero"
-        style={{ backgroundImage: `url(${service.featured})` }}
+        style={{ backgroundImage: `url(${media.featured})` }}
       >
         <div className="service-detail-hero__overlay" />
         <div className="container service-detail-hero__content">
@@ -97,7 +102,7 @@ function ServiceDetailContent({ service }) {
                 </div>
               </div>
               <a
-                href={`${SITE.whatsapp}?text=${whatsappMsg}`}
+                href={`${site.whatsapp}?text=${whatsappMsg}`}
                 className="btn btn-primary btn-lg w-100 rounded-pill py-3 mb-3"
                 target="_blank"
                 rel="noreferrer"
@@ -120,7 +125,7 @@ function ServiceDetailContent({ service }) {
             {others.map((s) => (
               <div className="col-md-4" key={s.id}>
                 <Link to={`/servicios/${s.slug}`} className="service-other-card">
-                  <img src={s.featured} alt={t(`serviceItems.${s.id}.title`)} />
+                  <img src={serviceMedia(content, s).featured} alt={t(`serviceItems.${s.id}.title`)} />
                   <div className="service-other-card__body">
                     <h5>{t(`serviceItems.${s.id}.title`)}</h5>
                     <span className="service-other-card__link">

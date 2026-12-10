@@ -1,10 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { SITE } from '../config/site';
 
 export default function Footer() {
-  const { t } = useApp();
+  const { t, site, adminSession } = useApp();
   const year = new Date().getFullYear();
 
   return (
@@ -13,7 +12,7 @@ export default function Footer() {
         <div className="container py-5">
           <div className="row g-5">
             <div className="col-lg-4 col-md-6">
-              <img src={SITE.logo} alt={t('brand')} className="footer-logo mb-3" />
+              <img src={site.logo} alt={t('brand')} className="footer-logo mb-3" />
               <p className="text-primary fw-semibold mb-2">{t('tagline')}</p>
               <p className="small mb-0">{t('taglineSub')}</p>
             </div>
@@ -36,13 +35,13 @@ export default function Footer() {
                 {t('topbar.location')}
               </p>
               <p className="mb-2">
-                <a href={`tel:${SITE.phoneTel}`} className="text-light text-decoration-none">
+                <a href={`tel:${site.phoneTel}`} className="text-light text-decoration-none">
                   <i className="fa fa-phone-alt me-3" />
-                  {SITE.phone}
+                  {site.phone}
                 </a>
               </p>
               <p className="mb-3">
-                <a href={SITE.whatsapp} className="text-light text-decoration-none" target="_blank" rel="noreferrer">
+                <a href={site.whatsapp} className="text-light text-decoration-none" target="_blank" rel="noreferrer">
                   <i className="fab fa-whatsapp me-3" />
                   {t('common.whatsapp')}
                 </a>
@@ -56,6 +55,11 @@ export default function Footer() {
               <div className="col-md-12 text-center">
                 © {year}{' '}
                 <span className="text-primary">{t('brand')}</span> — {t('guide.role')}. {t('footer.copyright')}
+                <div className="mt-2">
+                  <Link to={adminSession ? '/admin' : '/admin/login'} className="small text-white-50">
+                    {adminSession ? 'Editor' : 'Administrar'}
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

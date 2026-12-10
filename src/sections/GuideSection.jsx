@@ -1,10 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { SITE } from '../config/site';
 
 export default function GuideSection({ full = false }) {
-  const { t } = useApp();
+  const { t, site } = useApp();
 
   return (
     <div className="container-xxl py-5" id="guia">
@@ -18,7 +17,7 @@ export default function GuideSection({ full = false }) {
           <div className="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
             <div className="guide-photo-wrap rounded overflow-hidden shadow">
               <img
-                src={SITE.guidePhoto}
+                src={site.guidePhoto}
                 alt={t('guide.title')}
                 className="img-fluid w-100"
               />
@@ -27,13 +26,13 @@ export default function GuideSection({ full = false }) {
               <h4 className="mb-1">{t('guide.title')}</h4>
               <p className="text-primary mb-3">{t('guide.role')}</p>
               <a
-                href={SITE.whatsapp}
+                href={site.whatsapp}
                 className="btn btn-primary rounded-pill px-4"
                 target="_blank"
                 rel="noreferrer"
               >
                 <i className="fab fa-whatsapp me-2" />
-                {SITE.phone}
+                {site.phone}
               </a>
             </div>
           </div>

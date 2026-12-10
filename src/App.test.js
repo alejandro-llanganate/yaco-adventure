@@ -1,8 +1,15 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+import { AppProvider } from './context/AppContext';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('muestra la marca YACO', () => {
+  render(
+    <MemoryRouter>
+      <AppProvider>
+        <App />
+      </AppProvider>
+    </MemoryRouter>
+  );
+  expect(screen.getAllByText(/YACO/i).length).toBeGreaterThan(0);
 });

@@ -1,17 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { SITE } from '../config/site';
 
 export default function AboutSection() {
-  const { t } = useApp();
+  const { t, site } = useApp();
 
   return (
     <div className="container-xxl py-5">
       <div className="container">
         <div className="row g-5 align-items-center">
           <div className="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-            <img src={SITE.logo} alt={t('brand')} className="img-fluid yaco-logo-about" />
+            <img src={site.logo} alt={t('brand')} className="img-fluid yaco-logo-about" />
           </div>
           <div className="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
             <h6 className="section-title bg-white text-start text-primary pe-3">{t('home.aboutTitle')}</h6>
@@ -26,7 +25,7 @@ export default function AboutSection() {
               {t('common.readMore')}
             </Link>
             <a
-              href={SITE.whatsapp}
+              href={site.whatsapp}
               className="btn btn-outline-primary py-3 px-5"
               target="_blank"
               rel="noreferrer"

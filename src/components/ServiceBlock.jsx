@@ -1,15 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { serviceMedia } from '../content/media';
 
 export default function ServiceBlock({ service, index }) {
-  const { t } = useApp();
-  const [activeImg, setActiveImg] = useState(service.featured);
+  const { t, content } = useApp();
+  const media = serviceMedia(content, service);
+  const [activeImg, setActiveImg] = useState(media.featured);
   const reversed = index % 2 === 1;
   const num = String(index + 1).padStart(2, '0');
   const title = t(`serviceItems.${service.id}.title`);
   const desc = t(`serviceItems.${service.id}.desc`);
-  const allImages = [service.featured, ...service.gallery.filter((g) => g !== service.featured)];
+  const allImages = [media.featured, ...media.gallery.filter((g) => g !== media.featured)];
+
+  useEffect(() => {
+    setActiveImg(media.featured);
+  }, [media.featured]);
 
   return (
     <section

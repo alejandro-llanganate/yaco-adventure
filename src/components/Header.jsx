@@ -1,10 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { SITE } from '../config/site';
 
 function Header() {
-  const { t, language, setLanguage, theme, toggleTheme } = useApp();
+  const { t, language, setLanguage, theme, toggleTheme, site, adminSession } = useApp();
 
   return (
     <div>
@@ -16,10 +15,10 @@ function Header() {
                 <i className="fa fa-map-marker-alt me-2" />
                 {t('topbar.location')}
               </small>
-              <a href={`tel:${SITE.phoneTel}`} className="text-light text-decoration-none">
+              <a href={`tel:${site.phoneTel}`} className="text-light text-decoration-none">
                 <small>
                   <i className="fa fa-phone-alt me-2" />
-                  {t('topbar.phone')}
+                  {site.phone}
                 </small>
               </a>
             </div>
@@ -43,7 +42,7 @@ function Header() {
                 <i className={`fa ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} />
               </button>
               <a
-                href={SITE.whatsapp}
+                href={site.whatsapp}
                 className="btn btn-sm btn-success rounded-pill px-3"
                 target="_blank"
                 rel="noreferrer"
@@ -59,7 +58,7 @@ function Header() {
       <div className="container-fluid position-relative p-0">
         <nav className="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
           <Link to="/" className="navbar-brand p-0 d-flex align-items-center">
-            <img src={SITE.logo} alt={t('brand')} className="navbar-logo" />
+            <img src={site.logo} alt={t('brand')} className="navbar-logo" />
           </Link>
           <button
             className="navbar-toggler"
@@ -83,6 +82,11 @@ function Header() {
               <Link to="/contact" className="nav-item nav-link">
                 {t('nav.contact')}
               </Link>
+              {adminSession ? (
+                <Link to="/admin" className="nav-item nav-link">
+                  Editor
+                </Link>
+              ) : null}
             </div>
             <div className="d-flex align-items-center lang-theme-controls d-lg-none me-3">
               <button
@@ -97,7 +101,7 @@ function Header() {
               </button>
             </div>
             <a
-              href={SITE.whatsapp}
+              href={site.whatsapp}
               className="btn btn-primary rounded-pill py-2 px-4"
               target="_blank"
               rel="noreferrer"

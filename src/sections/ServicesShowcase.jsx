@@ -3,10 +3,9 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { YACO_SERVICES } from '../data/services';
 import ServiceBlock from '../components/ServiceBlock';
-import { SITE } from '../config/site';
 
 export default function ServicesShowcase({ showIntro = true, limit }) {
-  const { t } = useApp();
+  const { t, site } = useApp();
   const services = limit ? YACO_SERVICES.slice(0, limit) : YACO_SERVICES;
 
   return (
@@ -46,9 +45,9 @@ export default function ServicesShowcase({ showIntro = true, limit }) {
       )}
 
       <div className="container pb-5 text-center">
-        <a href={SITE.whatsapp} className="btn btn-outline-primary rounded-pill px-5 py-3" target="_blank" rel="noreferrer">
+        <a href={site.whatsapp} className="btn btn-outline-primary rounded-pill px-5 py-3" target="_blank" rel="noreferrer">
           <i className="fab fa-whatsapp me-2" />
-          {t('common.whatsapp')} — {SITE.phone}
+          {t('common.whatsapp')} — {site.phone}
         </a>
       </div>
     </div>

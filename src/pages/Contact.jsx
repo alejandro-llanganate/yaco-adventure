@@ -1,10 +1,9 @@
 import React from 'react';
 import PageHero from '../components/PageHero';
 import { useApp } from '../context/AppContext';
-import { SITE } from '../config/site';
 
 function Contact() {
-  const { t } = useApp();
+  const { t, site } = useApp();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -15,7 +14,7 @@ function Contact() {
     const text = encodeURIComponent(
       `Hola, soy ${name}.${subject ? ` Interés: ${subject}.` : ''}\n${message}`
     );
-    window.open(`${SITE.whatsapp}?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(`${site.whatsapp}?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -31,7 +30,7 @@ function Contact() {
           <div className="row g-4 justify-content-center mb-5">
             <div className="col-md-4 text-center wow fadeInUp" data-wow-delay="0.1s">
               <a
-                href={SITE.whatsapp}
+                href={site.whatsapp}
                 className="btn btn-success btn-lg w-100 py-4 rounded-3"
                 target="_blank"
                 rel="noreferrer"
@@ -39,15 +38,15 @@ function Contact() {
                 <i className="fab fa-whatsapp fa-2x d-block mb-2" />
                 {t('common.whatsapp')}
                 <br />
-                <small>{SITE.phone}</small>
+                <small>{site.phone}</small>
               </a>
             </div>
             <div className="col-md-4 text-center wow fadeInUp" data-wow-delay="0.2s">
-              <a href={`tel:${SITE.phoneTel}`} className="btn btn-primary btn-lg w-100 py-4 rounded-3">
+              <a href={`tel:${site.phoneTel}`} className="btn btn-primary btn-lg w-100 py-4 rounded-3">
                 <i className="fa fa-phone-alt fa-2x d-block mb-2" />
                 {t('common.call')}
                 <br />
-                <small>{SITE.phone}</small>
+                <small>{site.phone}</small>
               </a>
             </div>
           </div>
@@ -61,7 +60,7 @@ function Contact() {
               </p>
               <p className="mb-2">
                 <i className="fa fa-phone-alt text-primary me-3" />
-                <a href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a>
+                <a href={`tel:${site.phoneTel}`}>{site.phone}</a>
               </p>
             </div>
             <div className="col-lg-7 wow fadeInUp" data-wow-delay="0.3s">
