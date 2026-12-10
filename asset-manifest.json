@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/yaco-adventure/static/css/main.88102775.css",
+    "main.js": "/yaco-adventure/static/js/main.f28ab7fb.js",
+    "static/js/453.3c6a9d78.chunk.js": "/yaco-adventure/static/js/453.3c6a9d78.chunk.js",
+    "index.html": "/yaco-adventure/index.html",
+    "main.88102775.css.map": "/yaco-adventure/static/css/main.88102775.css.map",
+    "main.f28ab7fb.js.map": "/yaco-adventure/static/js/main.f28ab7fb.js.map",
+    "453.3c6a9d78.chunk.js.map": "/yaco-adventure/static/js/453.3c6a9d78.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.88102775.css",
+    "static/js/main.f28ab7fb.js"
+  ]
+}
